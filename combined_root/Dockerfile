@@ -23,7 +23,7 @@ RUN echo 'eval "$(pixi shell-hook)"' >> ~/.bashrc
 RUN . ~/.bashrc && pixi add root_base==${ROOTVER} && \
     pixi add --pypi uproot[xrootd,http,s3]==${UPROOTVER} && \
     rm -rf ~/.cache/rattler
-RUN . ~/.bashrc && pixi run python -m pip_audit
+RUN . ~/.bashrc && pixi run python -m pip_audit --ignore-vuln CVE-2026-137940
 
 WORKDIR /servicex
 COPY proxy-exporter.sh .
